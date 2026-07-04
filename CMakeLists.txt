@@ -18,6 +18,14 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(raylib)
 
+FetchContent_Declare(
+    box3d
+    GIT_REPOSITORY https://github.com/erincatto/box3d.git
+    GIT_TAG v0.1.0
+)
+
+FetchContent_MakeAvailable(box3d)
+
 # Our Project
 add_executable(${PROJECT_NAME})
 add_subdirectory(src)
@@ -42,7 +50,8 @@ else()
 endif()
 
 #set(raylib_VERBOSE 1)
-target_link_libraries(${PROJECT_NAME} raylib)
+target_link_libraries(${PROJECT_NAME} PUBLIC raylib)
+target_link_libraries(${PROJECT_NAME} PRIVATE box3d::box3d)
 
 # Web Configurations
 if ("${PLATFORM}" STREQUAL "Web")

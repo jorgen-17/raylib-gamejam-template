@@ -1,0 +1,5 @@
+- [ ] restart simulation with r key
+- [ ] start stop simulation with p key
+- [ ] step simulation (if paused) with o key
+- [ ] bigger screen size (scale up texture)
+- [ ] get it running on web
