@@ -42,6 +42,25 @@ make -C src
 src/raylib_game
 ```
 
+### Running the game:
+#### Linux:
+```sh
+cmake -B build
+cmake --build build
+./build/raylib-game-template/raylib-game-template 
+```
+#### Web:
+follow [this doc](https://github.com/raysan5/raylib/wiki/Working-for-Web-(HTML5))
+install emsdk, ninja, python
+```sh
+-- if previously build for linux them delete rm -rf ./build && mkdir build
+emcmake cmake -H . -B build
+cmake -S . -B build -G Ninja -DPLATFORM=Web "-DCMAKE_TOOLCHAIN_FILE=~/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+cmake --build build
+cd ./build/raylib-game-template/
+python -m http.server 8080
+```
+
 This template has been created to be used with raylib (www.raylib.com) and it's licensed under an unmodified zlib/libpng license.
 
 _Copyright (c) 2014-2026 Ramon Santamaria ([@raysan5](https://github.com/raysan5))_
